@@ -13,6 +13,8 @@ assert abs(sum(AMOUNTS) - 100.0) < 1e-9  # the listed grams make exactly a 100 g
 
 def main() -> None:
     """Write and report the recipe."""
+    if len(AMOUNTS) != 9:
+        raise ValueError("Expected nine ingredient amounts")
     if not 1 <= len(ENTRY) <= 1000:
         raise ValueError(f"Entry must be 1–1000 characters; got {len(ENTRY)}")
 
